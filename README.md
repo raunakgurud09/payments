@@ -1,85 +1,79 @@
-# Payment Integration with React and Node.js
+<div align="center">
 
-This project is a simple demonstration of integrating Razorpay payment gateway into a web application built with React on the frontend and Node.js on the backend. This README file will guide you through setting up and running the project.
+# Payments
 
-## Prerequisites
+**Razorpay payment integration — React frontend, Node.js backend, TypeScript throughout.**
 
-Before getting started, ensure you have the following installed:
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-- Node.js (https://nodejs.org/) - Make sure to have Node.js installed on your machine.
-- npm (comes with Node.js) or pnpm (https://pnpm.io/) - Package managers for JavaScript.
+A reference implementation for wiring Razorpay into a full-stack TypeScript app.
+
+</div>
+
+---
+
+## Payment flow
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant R as React
+    participant S as Node.js Server
+    participant RZ as Razorpay
+
+    U->>R: Click "Pay Now"
+    R->>S: POST /api/create-order
+    S->>RZ: Create order (amount, currency)
+    RZ-->>S: order_id
+    S-->>R: order_id + key
+    R->>RZ: Open Razorpay Checkout
+    U->>RZ: Complete payment
+    RZ-->>S: Webhook — payment.captured
+    S->>S: Verify HMAC signature
+    S-->>R: Payment confirmed
+```
+
+## Stack
+
+| Layer | Tech |
+|---|---|
+| Frontend | React + TypeScript |
+| Backend | Node.js + Express + TypeScript |
+| Payments | Razorpay SDK |
+| Package manager | pnpm |
 
 ## Getting Started
 
-1. Clone the repository to your local machine:
+```bash
+git clone https://github.com/raunakgurud09/payments.git
+```
 
-   ```bash
-   git clone https://github.com/raunakgurud09/payments.git
-   ```
+Get test API keys from the [Razorpay Dashboard](https://dashboard.razorpay.com).
 
-2. Navigate to the project directory:
+**Server**
 
-   ```bash
-   cd payment
-   ```
+```bash
+cd server
+cp .env.sample .env
+# Add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET to .env
+pnpm install
+pnpm start
+```
 
-3. Install dependencies for both frontend and backend:
+**Client**
 
-   ```bash
-   cd client
-   pnpm install   # or yarn install
-   cd ../server
-   pnpm install   # or yarn install
-   ```
+```bash
+cd client
+pnpm install
+pnpm start
+```
 
-4. Configure Razorpay API Keys:
-   
-   - Go to the Razorpay Dashboard (https://dashboard.razorpay.com/app/dashboard) and sign in or create an account.
-   - Obtain your API key and API secret from the dashboard.
-   - Create a `.env` copy from `.env.sample` file in the `backend` directory and add the following:
-
-     ```plaintext
-     RAZORPAY_KEY_ID=YOUR_KEY_ID
-     RAZORPAY_KEY_SECRET=YOUR_KEY_SECRET
-     ```
-
-     Replace `YOUR_KEY_ID` and `YOUR_KEY_SECRET` with your actual Razorpay API key and secret.
-
-5. Run the backend server:
-
-   ```bash
-   cd server
-   pnpm start
-   ```
-
-6. Run the frontend development server:
-
-   ```bash
-   cd client
-   pnpm start
-   ```
-
-7. Open your browser and navigate to `http://localhost:5173` to view the application.
-
-## Usage
-
-Once the application is running, you can test the Razorpay payment integration by following these steps:
-
-1. Enter the amount you want to pay.
-2. Click on the "Pay Now" button.
-3. You will be redirected to the Razorpay checkout page.
-4. Complete the payment process using the provided options (e.g., credit/debit card, net banking, etc.).
-5. After successful payment, you will be redirected back to the application with a success message.
-
-## Contributors
-
-- [Raunak Gurud](https://github.com/raunakgurud09)
+Open `http://localhost:5173`.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Razorpay for providing a simple and secure payment gateway solution.
-- React and Node.js communities for their valuable resources and documentation.
+MIT
